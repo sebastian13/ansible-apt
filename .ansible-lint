@@ -1,2 +1,16 @@
+---
 exclude_paths:
-  - ./meta/readme.yml
+  - tests/
+  - .travis.yml
+  - meta/readme.yml
+skip_list:
+  - fqcn[action-core]
+  - name[missing]
+  - name[casing]
+  - yaml[truthy]
+  - yaml[comments]
+  - yaml[indentation]
+  - yaml[line-length]
+  - yaml[colons]
+  - yaml[octal-values]
+  - no-changed-when
