@@ -97,8 +97,27 @@ apt_autoclean: yes
 # .deb packages to install.
 apt_deb_packages: []
 
+# Exit code written to /usr/sbin/policy-rc.d
 # https://people.debian.org/~hmh/invokerc.d-policyrc.d-specification.txt
-apt_policy: 101
+# ~ (default) = do not manage a policy-rc.d; one previously written by this role
+#               ("exit <n>") is removed, so apt (re)starts services after upgrades.
+# 101         = apt must NOT (re)start services. The file stays permanently, so
+#               upgraded daemons keep running old binaries/libraries until reboot.
+apt_policy: ~
+
+# Install needrestart. After every apt run (also unattended-upgrades) it restarts the
+# services that still use outdated libraries, e.g. after an openssl or libc upgrade.
+# Without it, apt only restarts the service of the upgraded package itself.
+# no = the role leaves needrestart alone and removes its own configuration file.
+apt_needrestart: yes
+# a = restart services automatically, l = only list them, i = ask interactively
+apt_needrestart_mode: a
+# Services never restarted automatically (Perl regular expressions), in addition to
+# needrestart's own list (dbus, getty, user@, ...). Restarting docker or containerd
+# would stop all containers.
+apt_needrestart_exclude:
+  - ^docker\.
+  - ^containerd\.
 # whether or not suggested packages should be installed.
 apt_install_suggests: no
 # do not install Recommended packages by default

@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+
+# a = restart services automatically, l = only list them, i = ask interactively
+$nrconf{restart} = '{{ apt_needrestart_mode }}';
+
+# Services never restarted automatically, in addition to needrestart's own list
+{% for pattern in apt_needrestart_exclude %}
+$nrconf{override_rc}{qr({{ pattern }})} = 0;
+{% endfor %}

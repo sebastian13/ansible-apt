@@ -1,3 +1,14 @@
+<a name="unreleased"></a>
+## Unreleased
+
+
+#### Breaking Changes
+
+*   `apt_policy` now defaults to `~` instead of `101`. The role no longer writes `/usr/sbin/policy-rc.d` by default and removes a `policy-rc.d` it wrote earlier (content `exit <n>`), so apt (re)starts services after upgrades again. Set `apt_policy: 101` to keep the old behaviour.
+*   needrestart is installed and configured by default (`apt_needrestart: yes`, mode `a`): after every apt run, services still using outdated libraries are restarted automatically. docker and containerd are excluded (`apt_needrestart_exclude`). Set `apt_needrestart: no` to keep the old behaviour.
+
+
+
 <a name="2.12.0"></a>
 ## 2.12.0 ()
 

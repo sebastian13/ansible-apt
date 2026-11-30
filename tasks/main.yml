@@ -20,3 +20,10 @@
     - apt
     - manage
     - apt-manage
+
+- import_tasks: needrestart.yml
+  tags:
+    - system
+    - apt
+    - needrestart
+    - apt-needrestart

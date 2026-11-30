@@ -68,3 +68,23 @@
     content: "exit {{ apt_policy }}"
     dest: /usr/sbin/policy-rc.d
     mode: "0755"
+  when: apt_policy is not none
+
+# Older versions of this role always wrote "exit 101" and never removed it, which
+# silently blocked all service restarts by package upgrades. Clean that up, but
+# leave any other policy-rc.d (e.g. from container builds or debootstrap) alone.
+- name: Read existing policy-rc.d
+  slurp:
+    src: /usr/sbin/policy-rc.d
+  register: apt_policy_rc_d_current
+  failed_when: false
+  when: apt_policy is none
+
+- name: Remove policy-rc.d written by this role
+  file:
+    path: /usr/sbin/policy-rc.d
+    state: absent
+  when:
+    - apt_policy is none
+    - apt_policy_rc_d_current.content is defined
+    - (apt_policy_rc_d_current.content | b64decode | trim) is match('^exit [0-9]+$')

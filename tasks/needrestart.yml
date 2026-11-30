@@ -1,0 +1,23 @@
+---
+
+- name: Install needrestart
+  apt:
+    name: needrestart
+    state: present
+  when: apt_needrestart | bool
+
+- name: Configure needrestart
+  template:
+    src: etc/needrestart/conf.d/50-ansible.conf.j2
+    dest: /etc/needrestart/conf.d/50-ansible.conf
+    owner: root
+    group: root
+    mode: "0644"
+  when: apt_needrestart | bool
+
+# The package is left installed: it may be wanted for other reasons.
+- name: Remove needrestart configuration
+  file:
+    path: /etc/needrestart/conf.d/50-ansible.conf
+    state: absent
+  when: not apt_needrestart | bool
