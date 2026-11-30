@@ -1,5 +1,5 @@
-<a name="unreleased"></a>
-## Unreleased
+<a name="3.0.0"></a>
+## 3.0.0 (2026-11-30)
 
 
 #### Breaking Changes
